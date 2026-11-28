@@ -1,7 +1,7 @@
 # Foyer — repères pour Claude
 
-Appli (PWA) de Julien et Claire, à deux : courses partagées (rayons, drive, recettes), choses à faire,
-factures et charges, listes, petits mots, notifications. Toujours répondre en français, à un novice.
+Appli (PWA) de Julien et Claire, à deux : courses partagées (rayons, listes à part, recettes, achats qui reviennent), choses à faire,
+factures et charges, listes, petits mots, calendrier, météo de Saint-Avold, notifications. Toujours répondre en français, à un novice.
 
 ## Techno
 - React 19 + Vite + TypeScript + Tailwind 4, `vite-plugin-pwa` (mise à jour automatique sur les téléphones).
@@ -34,6 +34,21 @@ factures et charges, listes, petits mots, notifications. Toujours répondre en f
   titres en Newsreader (garder la police). Fenêtres de modification : de haut en bas, centrées
   (pas d'options côte à côte). Textes au féminin quand ils parlent de Claire.
 - Pas de fichier de notes de version. Messages de commit en français : ce qui change, page par page.
+
+## Où on en est (28/11/2026)
+- Accueil : en-tête avec 4 cases sombres + météo, **calendrier** (Mois / Semaine / Liste, glisser pour changer de mois,
+  légende qui masque, jours fériés, week-ends teintés), listes en cours, mini-bandeau des petits mots en bas.
+- Calendrier : événements et pense-bêtes (ajout, modif, suppression), couleur par événement, sur plusieurs jours,
+  répétition semaine/mois/année (modifier ou supprimer touche toutes les dates), rappel du jour même à 1 semaine
+  avant à l'heure choisie, « Nous deux » ou « Juste moi », bouton « Ajouter à mon iPhone ».
+- Calendriers iPhone : import par lien iCloud public (Réglages › Calendriers iPhone), couleur et perso/commun par
+  calendrier ; la couleur est recopiée sur les événements par un déclencheur (Claire ne lit pas les liens).
+- Courses : la liste « Traiteur » / listes à part partageables en haut, quantité tapée en fin de ligne,
+  recette au hasard ou tapée (pour 2, ingrédients modifiables), achats qui reviennent (ex. filtre café tous les 2 mois).
+- **Pas encore vérifié sur les vrais téléphones** : une vraie notification de rappel, un vrai import iCloud,
+  la couleur des calendriers iPhone chez Claire.
+- Guide pour Julien (lien iCloud) : iPhone › Calendrier › Calendriers › (i) du calendrier › « Calendrier public »
+  → Partager le lien → le coller dans Foyer › Réglages › Calendriers iPhone.
 
 ## Ne pas toucher sans demander
 - Les tables et fonctions Supabase qui ne commencent pas par le foyer (celles de Noah), les règles d'accès.
