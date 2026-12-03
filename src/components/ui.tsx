@@ -16,7 +16,7 @@ export const tick = () => {
 
 export function Card({ className, children, ...rest }: { className?: string; children: ReactNode } & React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cx('card-glow rounded-[24px] bg-surface bg-gradient-to-b from-white/[0.035] to-transparent', className)} {...rest}>
+    <div className={cx('card-glow rounded-[24px] bg-surface', className)} {...rest}>
       {children}
     </div>
   )
@@ -51,29 +51,20 @@ export function Hero({
 }) {
   return (
     <div className="pt-safe relative mb-6">
-      <div
-        aria-hidden
-        className="animate-fade pointer-events-none absolute -inset-x-4 top-0 h-[260px]"
-        style={{
-          // Lueur limitée au haut de l'écran (sous l'heure) : elle colore sans rendre la carte floue.
-          background:
-            'radial-gradient(90% 100% at 50% 0%, color-mix(in srgb, var(--hero-from) 30%, transparent) 0%, color-mix(in srgb, var(--hero-to) 10%, transparent) 55%, transparent 80%)',
-        }}
-      />
       <header
-        className="animate-hero relative mt-2 overflow-hidden rounded-[32px] p-5 text-hero-ink ring-1 ring-white/15"
+        className="animate-hero relative mt-2 overflow-hidden rounded-[28px] p-5 text-hero-ink"
         style={{
-          background: 'linear-gradient(140deg, var(--hero-from), var(--hero-to))',
-          // Ombre courte et nette + liseré clair en haut : des bords francs.
-          boxShadow: '0 14px 32px -20px var(--hero-to), inset 0 1px 0 rgba(255,255,255,0.3)',
+          // Un aplat franc de la couleur de la rubrique, posé sur le papier crème.
+          background: 'var(--hero-from)',
+          boxShadow: '0 1px 0 rgba(43,33,25,0.06), 0 10px 24px -16px rgba(73,48,24,0.45)',
         }}
       >
-        <span aria-hidden className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-white/12" />
-        <span aria-hidden className="pointer-events-none absolute -bottom-28 -left-16 size-64 rounded-full bg-black/6" />
+        {/* Petit dessin au trait de la rubrique, en filigrane dans le coin */}
+        <span aria-hidden className="illu animate-illu pointer-events-none absolute -bottom-3 right-1 h-[96px] w-[116px] opacity-[0.2]" />
         {(title || eyebrow || action) && (
           <div className="relative flex min-h-[64px] items-end justify-between gap-3">
             <div className="min-w-0">
-              <p className="mb-1.5 h-[18px] truncate text-[13px] font-medium opacity-75 first-letter:uppercase">{eyebrow}</p>
+              <p className="mb-1 h-[20px] truncate font-serif text-[16px] italic opacity-85 first-letter:uppercase">{eyebrow}</p>
               <h1 className="line-clamp-2 font-serif text-[36px] font-medium leading-[1.02] tracking-[-0.01em] text-balance">{title}</h1>
             </div>
             {action}
@@ -100,10 +91,10 @@ export function HeroButton({ label, children, ...rest }: ButtonHTMLAttributes<HT
 
 export function SectionTitle({ children, aside, className }: { children: ReactNode; aside?: ReactNode; className?: string }) {
   return (
-    <div className={cx('mb-2 mt-8 flex h-5 items-center justify-between px-4', className)}>
-      <h2 className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">
-        <span aria-hidden className="size-1.5 rounded-full bg-sec shadow-[0_0_8px_var(--sec)]" />
+    <div className={cx('mb-2.5 mt-8 flex items-end justify-between px-4', className)}>
+      <h2 className="font-serif text-[19px] font-medium tracking-[-0.005em] text-ink">
         {children}
+        <span aria-hidden className="trait-main" />
       </h2>
       {aside != null && <span className="num text-[12px] font-medium text-muted">{aside}</span>}
     </div>
@@ -604,12 +595,10 @@ export function Empty({ emoji, title, text }: { emoji: string; title: string; te
   return (
     <div className="animate-pop flex flex-col items-center px-8 py-14 text-center">
       <div className="relative mb-5 grid size-24 place-items-center">
-        <span
-          aria-hidden
-          className="absolute inset-0 rounded-full bg-gradient-to-br from-[var(--hero-from)] to-[var(--hero-to)] opacity-20 blur-xl"
-        />
-        <span aria-hidden className="absolute inset-2 rounded-full bg-sec/10 ring-1 ring-sec/20" />
-        <span className="relative text-[44px] leading-none">{emoji}</span>
+        <span aria-hidden className="absolute inset-0 rounded-full bg-sec/10" />
+        {/* Le petit dessin de la rubrique ; l'émoji n'est gardé que pour les lecteurs d'écran */}
+        <span aria-hidden className="illu animate-illu relative h-[64px] w-[76px] text-sec" />
+        <span className="sr-only">{emoji}</span>
       </div>
       <p className="font-serif text-[22px] font-medium">{title}</p>
       <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{text}</p>

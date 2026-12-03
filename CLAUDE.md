@@ -30,8 +30,11 @@ factures et charges, listes, petits mots, calendrier, météo de Saint-Avold, no
 - Base : un fichier `supabase/vN_nom.sql` par changement, idempotent (`if not exists`, `drop policy if exists`),
   avec la règle d'accès « household data » (`foyer_private.my_household()`). L'appliquer via le connecteur
   Supabase ou l'éditeur SQL, après accord.
-- Design « nuit vibrante » : sombre par défaut, une carte d'en-tête en dégradé par section,
-  titres en Newsreader (garder la police). Fenêtres de modification : de haut en bas, centrées
+- Design « maison chaleureuse » (03/12/2026, choisi par Julien) : clair par défaut, papier crème `#f7f0e4`, encre brune,
+  un **aplat** de couleur franche par rubrique (tomate, sauge, moutarde, bleu ardoise, prune ; plus de dégradé ni de halo),
+  petit dessin au trait par rubrique (`--illu` + classe `.illu`, en-têtes et listes vides), titres de partie en Newsreader
+  avec un trait à main levée (`.trait-main`), petits mots en post-it (`.postit`), onglet actif en aplat. Mode nuit gardé dans les réglages.
+  Titres en Newsreader (garder la police). Pas de MAJUSCULES espacées. Fenêtres de modification : de haut en bas, centrées
   (pas d'options côte à côte). Textes au féminin quand ils parlent de Claire.
 - Pas de fichier de notes de version. Messages de commit en français : ce qui change, page par page.
 
@@ -55,3 +58,10 @@ factures et charges, listes, petits mots, calendrier, météo de Saint-Avold, no
 - `foyer-push` (clés de notification gardées côté serveur, jamais dans le chat) et la tâche pg_cron des rappels.
 - `.github/workflows/`, `vite.config.ts` (`base: '/foyer/'`). Ne jamais committer de `.env`.
 - Tables de la v1 (`products`, `subscriptions`, `charges`, `incomes`) : plus utilisées, ne pas supprimer.
+
+## Accueil : le résumé du jour (03/12/2026)
+- `DayStory` (Home.tsx) écrit en phrases : événements du calendrier du jour par moment (matin, après-midi, soir), sans heure,
+  tâches du jour et en retard, facture à payer soi-même dans les 3 jours (pas les prélèvements), « Demain : … » le soir.
+- **Jamais les courses ni les listes** (Julien : elles se préparent à l'avance, ça reviendrait tous les jours).
+- Résumé par règles (gratuit, hors ligne). Un vrai résumé par IA demanderait un compte API Anthropic payant + une fonction Supabase : pas fait.
+- Au premier lancement après la mise à jour, tout le monde repasse en clair une fois (`foyer-theme-chaleur` dans `theme.ts`).

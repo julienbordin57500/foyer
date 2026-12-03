@@ -162,7 +162,7 @@ function CreateForm({ onDone }: { onDone(id: string | null): void }) {
         <div className="-mx-1 max-h-[38dvh] space-y-4 overflow-y-auto px-1 pb-1">
           {TEMPLATE_GROUPS.map((g) => (
             <div key={g}>
-              <p className="mb-1.5 px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-faint">{g}</p>
+              <p className="mb-1.5 px-1 text-[13px] font-medium text-muted">{g}</p>
               <div className="grid grid-cols-3 gap-2">
                 {TEMPLATES.filter((t) => t.group === g).map((t) => (
                   <button

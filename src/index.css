@@ -6,33 +6,34 @@
 /* Épuré mais vivant : fond profond, en-têtes en dégradé, une couleur vive par rubrique. */
 :root {
   color-scheme: light;
-  --bg: #f5f3f0;
-  --surface: #ffffff;
-  --surface-2: #efece7;
-  --ink: #141416;
-  --muted: #6f6f76;
-  --faint: #b9b6b0;
-  --line: #e7e3dd;
-  --accent: #f0603f;
+  /* Maison chaleureuse : papier crème, encre brune, une couleur franche par rubrique */
+  --bg: #f7f0e4;
+  --surface: #fffbf4;
+  --surface-2: #f0e6d5;
+  --ink: #2b2119;
+  --muted: #7c6d5e;
+  --faint: #bdae9c;
+  --line: #e8dccb;
+  --accent: #d4553a;
   --accent-ink: #ffffff;
-  --accent-soft: #ffe7df;
+  --accent-soft: #fbe1d8;
 
   /* Couleurs des deux membres */
-  --person-a: #e8553a;
-  --person-a-soft: #ffe4dc;
-  --person-b: #0f9b6c;
-  --person-b-soft: #d9f5e8;
+  --person-a: #c94e33;
+  --person-a-soft: #fbe1d8;
+  --person-b: #3f7a4c;
+  --person-b-soft: #ddebdd;
 
-  --drive: #2f6fd0;
-  --drive-soft: #e1ecfb;
-  --late: #e5484d;
-  --late-soft: #fde4e4;
-  --done: #12a06a;
+  --drive: #36607f;
+  --drive-soft: #dde8f0;
+  --late: #c8382f;
+  --late-soft: #f9dcd6;
+  --done: #3f7a4c;
 
-  /* Une couleur par rubrique */
-  --mint: #0f9b6c;
-  --amber: #c97c00;
-  --violet: #6e56e8;
+  /* Une couleur par rubrique (version texte, lisible sur le crème) */
+  --mint: #3f7a4c;
+  --amber: #a8720e;
+  --violet: #7d4a73;
   /* Graphiques : 8 teintes catégorielles validées, en ordre fixe (une par catégorie de charge). */
   --cat-1: #2a78d6;
   --cat-2: #eb6834;
@@ -42,12 +43,12 @@
   --cat-6: #008300;
   --cat-7: #6250d6;
   --cat-8: #e34948;
-  --sky: #1f74d0;
-  --coral: #e8553a;
+  --sky: #36607f;
+  --coral: #c94e33;
 
-  --shadow: 0 1px 2px rgba(20, 20, 22, 0.04), 0 10px 30px -16px rgba(20, 20, 22, 0.18);
-  --backdrop: rgba(10, 10, 12, 0.4);
-  --nav: rgba(20, 20, 22, 0.92);
+  --shadow: 0 1px 0 rgba(43, 33, 25, 0.04), 0 6px 18px -12px rgba(73, 48, 24, 0.28);
+  --backdrop: rgba(43, 33, 25, 0.4);
+  --nav: rgba(43, 33, 25, 0.94);
 }
 
 /* Nuit (par défaut) : choisie dans les réglages, ou « Auto » si le téléphone est en mode sombre. */
@@ -131,36 +132,36 @@
   --nav: rgba(28, 28, 31, 0.86);
 }
 
-/* En-têtes : dégradé et couleur propres à chaque rubrique. */
+/* En-têtes : un aplat de couleur franche par rubrique (plus de dégradé), comme des aimants sur le frigo. */
 [data-section='accueil'] {
   --sec: var(--coral);
-  --hero-from: #ff7a59;
-  --hero-to: #e0457b;
-  --hero-ink: #ffffff;
+  --hero-from: #d4553a;
+  --hero-to: #d4553a;
+  --hero-ink: #fffaf2;
 }
 [data-section='courses'] {
   --sec: var(--mint);
-  --hero-from: #19c08a;
-  --hero-to: #0b8a8f;
-  --hero-ink: #ffffff;
+  --hero-from: #4f8a5b;
+  --hero-to: #4f8a5b;
+  --hero-ink: #fffaf2;
 }
 [data-section='afaire'] {
   --sec: var(--amber);
-  --hero-from: #ffc65c;
-  --hero-to: #ff8a2a;
-  --hero-ink: #2b1700;
+  --hero-from: #e5a83a;
+  --hero-to: #e5a83a;
+  --hero-ink: #2b1d06;
 }
 [data-section='factures'] {
   --sec: var(--sky);
-  --hero-from: #5ec8f2;
-  --hero-to: #2f6fe0;
-  --hero-ink: #ffffff;
+  --hero-from: #3d6a8c;
+  --hero-to: #3d6a8c;
+  --hero-ink: #fffaf2;
 }
 [data-section='listes'] {
   --sec: var(--violet);
-  --hero-from: #a78bfa;
-  --hero-to: #6d3fe6;
-  --hero-ink: #ffffff;
+  --hero-from: #8b5281;
+  --hero-to: #8b5281;
+  --hero-ink: #fffaf2;
 }
 
 @theme inline {
@@ -415,13 +416,13 @@ body {
   }
 }
 
-/* La barre d'onglets est sombre dans les deux thèmes : couleurs vives partout. */
+/* La barre d'onglets est brun foncé dans les deux thèmes : couleurs chaudes et claires dessus. */
 nav {
-  --mint: #7ee0b0;
-  --amber: #ffc15e;
-  --violet: #b9a8ff;
-  --sky: #7cc4ff;
-  --coral: #ff8a6b;
+  --mint: #9fd0a6;
+  --amber: #f2c46b;
+  --violet: #d7a8cc;
+  --sky: #9cc3e0;
+  --coral: #f29a80;
 }
 
 /* Petite cloche qui tinte quand un rappel est imminent. */
@@ -500,12 +501,9 @@ nav {
   }
 }
 
-/* Cartes du milieu de page : liseré et halo très légers, dans la couleur de l'onglet. */
+/* Cartes du milieu de page : un liseré fin et une ombre courte, comme une fiche posée sur la table. */
 .card-glow {
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--sec) 16%, transparent),
-    0 12px 32px -22px color-mix(in srgb, var(--sec) 75%, transparent),
-    0 1px 2px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow);
 }
 
 /* Bandeau « Annuler » : arrive de la droite, repart vers la droite. */
@@ -584,4 +582,56 @@ nav {
 .no-enter .animate-fade,
 .no-enter .animate-slide {
   animation: none;
+}
+
+/* ─── Maison chaleureuse (03/12/2026) : petits dessins au trait, un par rubrique ─── */
+[data-section='accueil'] { --illu: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20100%22%3E%3Cg%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%2052%2060%2016l46%2036%22/%3E%3Cpath%20d%3D%22M24%2044v46h72V44%22/%3E%3Cpath%20d%3D%22M84%2030V14h10v24%22/%3E%3Cpath%20d%3D%22M50%2090V66h20v24%22/%3E%3Cpath%20d%3D%22M32%2056h12v12H32zM76%2056h12v12H76z%22/%3E%3Cpath%20d%3D%22M89%208c3-3%200-6%203-8%22/%3E%3Cpath%20d%3D%22M60%2040c-3-4-9-2-8%202%201%204%208%208%208%208s7-4%208-8c1-4-5-6-8-2z%22/%3E%3C/g%3E%3C/svg%3E"); }
+[data-section='courses'] { --illu: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20100%22%3E%3Cg%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%2044h92l-9%2044H23z%22/%3E%3Cpath%20d%3D%22M34%2044%2050%2016M86%2044%2070%2016%22/%3E%3Cpath%20d%3D%22M40%2056v22M60%2056v22M80%2056v22%22/%3E%3Cpath%20d%3D%22M62%2038c4-16%2018-24%2030-22-2%2012-14%2022-30%2022z%22/%3E%3Cpath%20d%3D%22M62%2038c8-8%2016-12%2026-17%22/%3E%3Cpath%20d%3D%22M20%2030c10-8%2026-10%2034-4%22/%3E%3C/g%3E%3C/svg%3E"); }
+[data-section='afaire'] { --illu: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20100%22%3E%3Cg%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%2222%22%20y%3D%2214%22%20width%3D%2260%22%20height%3D%2278%22%20rx%3D%226%22/%3E%3Cpath%20d%3D%22M40%2010h24v10H40z%22/%3E%3Cpath%20d%3D%22M34%2038l5%205%209-10M56%2038h16M34%2058l5%205%209-10M56%2058h16M34%2078h4M56%2078h16%22/%3E%3Cpath%20d%3D%22M98%2022l10%2010-34%2034-13%203%203-13z%22/%3E%3C/g%3E%3C/svg%3E"); }
+[data-section='factures'] { --illu: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20100%22%3E%3Cg%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M26%2010h50l14%2014v66l-8-5-8%205-8-5-8%205-8-5-8%205-8-5-8%205z%22/%3E%3Cpath%20d%3D%22M76%2010v14h14%22/%3E%3Cpath%20d%3D%22M38%2038h32M38%2050h24M38%2062h28%22/%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%2270%22%20r%3D%2214%22/%3E%3Cpath%20d%3D%22M100%2064c-6-3-12%201-10%206s10%203%2010%208-6%205-11%202M95%2058v4M95%2080v4%22/%3E%3C/g%3E%3C/svg%3E"); }
+[data-section='listes'] { --illu: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20100%22%3E%3Cg%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M30%2012h56a6%206%200%200%201%206%206v70a6%206%200%200%201-6%206H30z%22/%3E%3Cpath%20d%3D%22M30%2012v82M22%2024h14M22%2040h14M22%2056h14M22%2072h14%22/%3E%3Cpath%20d%3D%22M48%2032h30M48%2046h30M48%2060h20%22/%3E%3Cpath%20d%3D%22M84%206l6%2014-6-3-6%203z%22/%3E%3C/g%3E%3C/svg%3E"); }
+.illu {
+  -webkit-mask: var(--illu) center / contain no-repeat;
+  mask: var(--illu) center / contain no-repeat;
+  background: currentColor;
+}
+@keyframes illu-in {
+  from { opacity: 0; transform: translateY(6px) rotate(-4deg); }
+  to { opacity: 1; transform: none; }
+}
+.animate-illu { animation: illu-in 0.7s var(--ease-smooth) 0.15s backwards; }
+@media (prefers-reduced-motion: reduce) { .animate-illu { animation: none; } }
+
+/* Petits mots : un post-it jaune pâle, légèrement de travers, tenu par un bout de scotch */
+.postit {
+  background: #fdf0b8;
+  color: #3a2e12;
+  transform: rotate(-0.8deg);
+  box-shadow: 0 1px 0 rgba(43, 33, 25, 0.05), 0 12px 20px -14px rgba(90, 70, 10, 0.5);
+}
+.postit-tape {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 74px;
+  height: 20px;
+  transform: translateX(-50%) rotate(2deg);
+  background: rgba(255, 252, 240, 0.7);
+  box-shadow: 0 1px 2px rgba(43, 33, 25, 0.12);
+}
+.postit .text-muted { color: #7d6a35; }
+:root[data-theme='dark'] .postit { background: #4a4123; color: #f8ecc4; }
+:root[data-theme='dark'] .postit .text-muted { color: #cdbd86; }
+:root[data-theme='dark'] .postit-tape { background: rgba(255, 245, 210, 0.18); }
+
+/* Titres de partie : un petit trait à main levée dessous, dans la couleur de la rubrique */
+.trait-main {
+  display: block;
+  height: 6px;
+  width: 100%;
+  margin-top: 1px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4C14 1.5 26 5 40 3s28-1.5 42 .5S96 3 99 2' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4C14 1.5 26 5 40 3s28-1.5 42 .5S96 3 99 2' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  background: var(--sec);
+  opacity: 0.55;
 }

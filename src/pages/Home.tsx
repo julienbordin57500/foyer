@@ -3,7 +3,9 @@ import { ChevronRight, Pencil, Settings, SmilePlus } from 'lucide-react'
 import type { Tab } from '../App'
 import { useMember, usePartner, useSession } from '../auth/AuthGate'
 import { useStore } from '../data/store'
-import { ago, dueLabel, greeting, longDate } from '../lib/format'
+import { ago, euros, greeting, longDate } from '../lib/format'
+import { useAgenda } from '../lib/agenda'
+import { addDays, daysBetween, parseISODate, toISODate, today } from '../lib/dates'
 import { REACTIONS, type Note, type Reaction } from '../lib/types'
 import { Avatar, Button, Card, Composer, Hero, HeroButton, SectionTitle, Sheet, SheetActions, cx, useArrivals } from '../components/ui'
 import SettingsSheet from '../components/SettingsSheet'
@@ -17,9 +19,6 @@ export default function HomePage({ go }: { go(t: Tab): void }) {
   const [settings, setSettings] = useState(false)
   const [notesOpen, setNotesOpen] = useState(false)
 
-  const groceries = data.grocery_items.filter((i) => !i.list_id && i.status !== 'bought')
-  const todos = data.todos.filter((t) => !t.done_at)
-  const late = todos.filter((t) => t.due_date && dueLabel(t.due_date).late).length
   const lists = data.lists
     .map((l) => {
       const items = data.list_items.filter((i) => i.list_id === l.id)
@@ -30,8 +29,6 @@ export default function HomePage({ go }: { go(t: Tab): void }) {
       }
     })
     .filter((l) => l.total > 0 && l.done < l.total)
-  const unpaid = data.bills.filter((b) => !b.paid_at && !b.auto_debit)
-  const unpaidLate = unpaid.some((b) => dueLabel(b.due_date).late)
 
   return (
     <div className="animate-page">
@@ -47,13 +44,8 @@ export default function HomePage({ go }: { go(t: Tab): void }) {
           </div>
         }
       >
-        {/* Raccourcis : les quatre compteurs, en cases sombres dans le bandeau. */}
-        <div className="grid grid-cols-4 gap-2">
-          <Tile emoji="🛒" value={groceries.length} label="à prendre" onClick={() => go('courses')} />
-          <Tile emoji="📝" value={todos.length} label="à faire" alert={late > 0} onClick={() => go('afaire')} />
-          <Tile emoji="🗂️" value={lists.length} label={lists.length > 1 ? 'listes' : 'liste'} onClick={() => go('listes')} />
-          <Tile emoji="💶" value={unpaid.length} label="à payer" alert={unpaidLate} onClick={() => go('factures')} />
-        </div>
+        {/* La journée racontée en une phrase : chaque chiffre souligné ouvre sa page. */}
+        <DayStory go={go} />
         <WeatherLine />
       </Hero>
 
@@ -95,18 +87,117 @@ export default function HomePage({ go }: { go(t: Tab): void }) {
   )
 }
 
-function Tile({ emoji, value, label, alert, onClick }: { emoji: string; value: number; label: string; alert?: boolean; onClick(): void }) {
+/** Un morceau de phrase qu'on peut toucher pour ouvrir sa page. */
+function Lien({ children, onClick }: { children: React.ReactNode; onClick(): void }) {
   return (
     <button
       onClick={onClick}
-      aria-label={`${value} ${label}`}
-      className="relative flex flex-col items-center rounded-[20px] bg-black/25 px-1 pb-2.5 pt-3 ring-1 ring-white/10 transition duration-300 ease-smooth active:scale-[0.95]"
+      className="underline decoration-[2px] decoration-current/40 underline-offset-[5px] transition active:opacity-60"
     >
-      {alert && <span aria-hidden className="absolute right-2.5 top-2.5 size-2 rounded-full bg-white shadow-[0_0_8px_white]" />}
-      <span className="text-[18px] leading-none">{emoji}</span>
-      <span className="num mt-1.5 font-serif text-[24px] font-medium leading-none">{value}</span>
-      <span className="mt-1 text-[11.5px] opacity-75">{label}</span>
+      {children}
     </button>
+  )
+}
+
+/** « 10:30 » → « 10 h 30 », « 09:00 » → « 9 h » */
+const heure = (t: string) => {
+  const [h, m] = t.split(':').map(Number)
+  return `${h} h${m ? ` ${String(m).padStart(2, '0')}` : ''}`
+}
+const moment = (t: string) => (Number(t.slice(0, 2)) < 12 ? 'Ce matin' : Number(t.slice(0, 2)) < 18 ? 'Cet après-midi' : 'Ce soir')
+const liste = (xs: React.ReactNode[]) =>
+  xs.map((x, i) => (
+    <span key={i}>
+      {i > 0 && (i === xs.length - 1 ? ' et ' : ', ')}
+      {x}
+    </span>
+  ))
+
+/**
+ * Le résumé du jour : ce qui est écrit sur le calendrier aujourd'hui (par moment de la journée),
+ * les tâches du jour ou en retard, et une facture seulement si elle est à payer bientôt.
+ * Pas de courses ni de listes : elles se préparent à l'avance et reviendraient tous les jours.
+ */
+function DayStory({ go }: { go(t: Tab): void }) {
+  const { data } = useStore()
+  const agenda = useAgenda()
+  const now = new Date()
+  const iso = toISODate(today())
+  const jour = agenda(iso)
+  const ferie = jour.find((x) => x.kind === 'holiday')
+  const events = jour.filter((x) => x.kind === 'event' || x.kind === 'memo')
+  const avecHeure = events.filter((e) => e.time)
+  const sansHeure = events.filter((e) => !e.time)
+  const tachesJour = data.todos.filter((t) => !t.done_at && t.due_date === iso)
+  const enRetard = data.todos.filter((t) => !t.done_at && t.due_date && t.due_date < iso)
+  // Factures à payer soi-même dans les 3 jours (ou en retard) ; les prélèvements se font tout seuls
+  const factures = data.bills
+    .filter((b) => !b.paid_at && !b.auto_debit && daysBetween(today(), parseISODate(b.due_date)) <= 3)
+    .sort((a, b) => a.due_date.localeCompare(b.due_date))
+  const demain = agenda(toISODate(addDays(today(), 1))).filter((x) => x.kind === 'event' || x.kind === 'memo')
+  const soir = now.getHours() >= 19
+
+  const phrases: React.ReactNode[] = []
+  if (ferie) phrases.push(<>C'est férié aujourd'hui ({ferie.text}).</>)
+  // Les rendez-vous, regroupés par moment de la journée (ceux déjà passés ne sont plus rappelés le soir)
+  const restants = avecHeure.filter((e) => !soir || Number(e.time!.slice(0, 2)) >= now.getHours())
+  const parMoment = new Map<string, typeof restants>()
+  for (const e of restants) parMoment.set(moment(e.time!), [...(parMoment.get(moment(e.time!)) ?? []), e])
+  for (const [m, es] of parMoment)
+    phrases.push(
+      <>
+        {m}, {liste(es.map((e) => <><strong className="font-semibold">{e.text}</strong> à {heure(e.time!)}</>))}.
+      </>,
+    )
+  if (sansHeure.length)
+    phrases.push(<>Au calendrier : {liste(sansHeure.map((e) => <strong className="font-semibold">{e.text}</strong>))}.</>)
+  if (tachesJour.length)
+    phrases.push(
+      <>
+        À faire aujourd'hui :{' '}
+        {liste(tachesJour.slice(0, 2).map((t) => <Lien onClick={() => go('afaire')}>{t.title.charAt(0).toLowerCase() + t.title.slice(1)}</Lien>))}
+        {tachesJour.length > 2 && <> (et {tachesJour.length - 2} autre{tachesJour.length > 3 ? 's' : ''})</>}.
+      </>,
+    )
+  if (enRetard.length)
+    phrases.push(
+      <>
+        En retard :{' '}
+        <Lien onClick={() => go('afaire')}>
+          {enRetard.length === 1 ? enRetard[0].title.charAt(0).toLowerCase() + enRetard[0].title.slice(1) : `${enRetard.length} tâches`}
+        </Lien>
+        .
+      </>,
+    )
+  if (factures.length) {
+    const f = factures[0]
+    const d = daysBetween(today(), parseISODate(f.due_date))
+    phrases.push(
+      <>
+        <Lien onClick={() => go('factures')}>
+          {f.title} · {euros(f.amount)}
+        </Lien>{' '}
+        à payer {d < 0 ? '(en retard)' : d === 0 ? "aujourd'hui" : d === 1 ? 'demain' : `d'ici ${d} jours`}
+        {factures.length > 1 && <>, et {factures.length - 1} autre{factures.length > 2 ? 's' : ''}</>}.
+      </>,
+    )
+  }
+  if (phrases.length === 0) phrases.push(<>Rien d'écrit au calendrier aujourd'hui. Journée tranquille.</>)
+  if ((soir || phrases.length === 1) && demain.length)
+    phrases.push(
+      <span className="opacity-80">
+        Demain : {liste(demain.slice(0, 2).map((e) => <>{e.text}{e.time ? ` à ${heure(e.time)}` : ''}</>))}.
+      </span>,
+    )
+
+  return (
+    <div className="max-w-[88%] space-y-2 font-serif text-[21px] leading-[1.35] text-balance">
+      {phrases.map((p, i) => (
+        <p key={i} className="animate-fade" style={{ animationDelay: `${120 + i * 90}ms` }}>
+          {p}
+        </p>
+      ))}
+    </div>
   )
 }
 
@@ -115,7 +206,7 @@ function WeatherLine() {
   const w = useWeather()
   if (!w) return null
   return (
-    <p className="mt-3 animate-fade text-center text-[13px] opacity-85">
+    <p className="mt-4 animate-fade text-[13px] opacity-80">
       {w.emoji} <span className="num font-semibold">{w.temp}°</span> · {w.label} ·{' '}
       <span className="num">
         {w.min}° / {w.max}°
@@ -145,7 +236,8 @@ function MiniNotes({ notes, onOpen }: { notes: Note[]; onOpen(): void }) {
   return (
     <section data-section="accueil">
       <SectionTitle aside={notes.length > 0 && <button onClick={onOpen}>Tout voir</button>}>Petits mots</SectionTitle>
-      <Card className="space-y-3 p-3">
+      <div className="postit relative space-y-3 rounded-[6px] p-4 pt-5">
+        <span aria-hidden className="postit-tape" />
         {latest && who ? (
           <button
             key={latest.id}
@@ -171,7 +263,7 @@ function MiniNotes({ notes, onOpen }: { notes: Note[]; onOpen(): void }) {
           label="Écrire un petit mot"
           enterKeyHint="send"
         />
-      </Card>
+      </div>
     </section>
   )
 }

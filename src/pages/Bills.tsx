@@ -84,7 +84,7 @@ export default function BillsPage() {
         }
       >
         <div className="rounded-[24px] bg-white/14 p-4 ring-1 ring-white/20 backdrop-blur-md">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.1em] opacity-75">À payer ce mois-ci</p>
+          <p className="text-[14px] font-medium opacity-80">À payer ce mois-ci</p>
           <p className="num mt-1 font-serif text-[40px] font-medium leading-none">{euros(thisMonth)}</p>
           <p className="mt-2 text-[13px] opacity-85">
             {lateTotal > 0 ? `dont ${euros(lateTotal)} en retard` : 'Rien en retard'}

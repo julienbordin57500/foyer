@@ -97,17 +97,12 @@ export default function App() {
           {tab === 'listes' && <ListsPage key={visit} />}
           {tab === 'factures' && <BillsPage key={visit} />}
 
-          {/* Fond d'ambiance : une teinte très douce de la rubrique, en haut et en bas, au lieu d'un noir uni. */}
+          {/* Fond : le papier crème, uni. */}
           <div
             aria-hidden
             className="pointer-events-none fixed inset-0 -z-10 transition-opacity duration-700"
             style={{
-              background: [
-                'radial-gradient(120% 55% at 50% 0%, color-mix(in srgb, var(--hero-to) 20%, transparent), transparent 72%)',
-                'radial-gradient(90% 40% at 100% 100%, color-mix(in srgb, var(--hero-from) 13%, transparent), transparent 70%)',
-                'radial-gradient(70% 35% at 0% 60%, color-mix(in srgb, var(--hero-from) 7%, transparent), transparent 70%)',
-                'var(--bg)',
-              ].join(', '),
+              background: 'var(--bg)',
             }}
           />
 
@@ -143,7 +138,7 @@ export default function App() {
                 className="absolute bottom-1.5 left-1.5 top-1.5 transition-transform duration-500 ease-smooth"
                 style={{ width: 'calc((100% - 12px) / 4)', transform: `translateX(${index * 100}%)` }}
               >
-                <span data-section={navTab} className="block h-full rounded-[22px] bg-sec/16 transition-colors duration-500" />
+                <span data-section={navTab} className="block h-full rounded-[22px] bg-[var(--hero-from)] transition-colors duration-500" />
               </span>
               {TABS.map(({ id, label, icon: Icon }) => (
                 <li key={id} data-section={id}>
@@ -152,7 +147,7 @@ export default function App() {
                     aria-current={navTab === id ? 'page' : undefined}
                     className={cx(
                       'relative flex h-14 w-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors duration-300 active:scale-95',
-                      navTab === id ? 'text-sec' : 'text-[#8e8e95]',
+                      navTab === id ? 'text-hero-ink' : 'text-[#b8a993]',
                     )}
                   >
                     <Icon
@@ -165,7 +160,7 @@ export default function App() {
                     <span
                       aria-hidden
                       className={cx(
-                        'absolute bottom-1 size-1 rounded-full bg-sec shadow-[0_0_8px_var(--sec)] transition-all duration-500 ease-smooth',
+                        'hidden',
                         navTab === id ? 'scale-100 opacity-100' : 'scale-0 opacity-0',
                       )}
                     />

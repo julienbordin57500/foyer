@@ -252,7 +252,7 @@ function SetupHousehold({ onDone }: { onDone(): void }) {
             required
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
-            className="font-semibold uppercase tracking-[0.3em]"
+            className="font-semibold"
             maxLength={6}
           />
         )}
