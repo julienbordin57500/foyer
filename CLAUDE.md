@@ -57,6 +57,7 @@ factures et charges, listes, petits mots, calendrier, météo de Saint-Avold, no
 - Les tables et fonctions Supabase qui ne commencent pas par le foyer (celles de Noah), les règles d'accès.
 - `foyer-push` (clés de notification gardées côté serveur, jamais dans le chat) et la tâche pg_cron des rappels.
 - `.github/workflows/`, `vite.config.ts` (`base: '/foyer/'`). Ne jamais committer de `.env`.
+  Le déploiement est en 2 étapes (`build` puis `deploy`) depuis le 03/12/2026 : en une seule, il ratait souvent au 1er essai.
 - Tables de la v1 (`products`, `subscriptions`, `charges`, `incomes`) : plus utilisées, ne pas supprimer.
 
 ## Accueil : le résumé du jour (03/12/2026)
