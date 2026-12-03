@@ -94,7 +94,6 @@ export function SectionTitle({ children, aside, className }: { children: ReactNo
     <div className={cx('mb-2.5 mt-8 flex items-end justify-between px-4', className)}>
       <h2 className="font-serif text-[19px] font-medium tracking-[-0.005em] text-ink">
         {children}
-        <span aria-hidden className="trait-main" />
       </h2>
       {aside != null && <span className="num text-[12px] font-medium text-muted">{aside}</span>}
     </div>

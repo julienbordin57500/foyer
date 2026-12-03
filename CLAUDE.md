@@ -33,7 +33,7 @@ factures et charges, listes, petits mots, calendrier, météo de Saint-Avold, no
 - Design « maison chaleureuse » (03/12/2026, choisi par Julien) : clair par défaut, papier crème `#f7f0e4`, encre brune,
   un **aplat** de couleur franche par rubrique (tomate, sauge, moutarde, bleu ardoise, prune ; plus de dégradé ni de halo),
   petit dessin au trait par rubrique (`--illu` + classe `.illu`, en-têtes et listes vides), titres de partie en Newsreader
-  avec un trait à main levée (`.trait-main`), petits mots en post-it (`.postit`), onglet actif en aplat. Mode nuit gardé dans les réglages.
+  sans trait dessous (retiré le 03/12 : « trop abusé »), petits mots en post-it (`.postit`), onglet actif en aplat. Mode nuit gardé dans les réglages.
   Titres en Newsreader (garder la police). Pas de MAJUSCULES espacées. Fenêtres de modification : de haut en bas, centrées
   (pas d'options côte à côte). Textes au féminin quand ils parlent de Claire.
 - Pas de fichier de notes de version. Messages de commit en français : ce qui change, page par page.
